@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Study System • Matric & Daily Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --p: #2563eb;
+      --p-soft: #eff6ff;
+      --a: #0d9488;
+      --a-soft: #f0fdfa;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --bad: #e11d48;
+      --bad-soft: #fff1f2;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    body.dark {
+      --bg: #090d16;
+      --card: #111827;
+      --card-2: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: #273549;
+      --p: #60a5fa;
+      --p-soft: #172554;
+      --a: #2dd4bf;
+      --a-soft: #042f2e;
+      --warn: #fbbf24;
+      --warn-soft: #451a03;
+      --bad: #fb7185;
+      --bad-soft: #4c0519;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .timer-num { font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; border: 0; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 14px 14px 32px; }
+
+    header.top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 6px 0 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo-box {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--p), var(--a));
+      color: #fff; display: grid; place-items: center;
+      font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 900;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+    .brand h1 { margin: 0; font-size: 21px; font-weight: 900; }
+    .brand small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+    .ghost-btn {
+      background: var(--card); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 11px; padding: 8px 12px; font-size: 12px; font-weight: 750;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .hero {
+      background: linear-gradient(125deg, var(--p), var(--a));
+      color: #fff; border-radius: 22px; padding: 18px; margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { margin: 4px 0; font-size: 23px; font-weight: 900; }
+    .hero p { margin: 0; font-size: 12.5px; opacity: 0.92; }
+
+    .stats-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px;
+    }
+    @media (max-width: 640px) { .stats-4 { grid-template-columns: repeat(2, 1fr); } }
+    .stat {
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 13px; padding: 10px;
+    }
+    .stat b { display: block; font-size: 20px; font-family: 'Outfit', sans-serif; }
+    .stat small { font-size: 11px; opacity: 0.92; }
+
+    .bar { height: 9px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+    .bar > i { display: block; height: 100%; background: #fff; border-radius: 999px; transition: width 0.3s ease; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+    .field {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--line); background: var(--card-2); color: var(--ink);
+      font-size: 13px; outline: none;
+    }
+    .field:focus { border-color: var(--p); }
+
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+    .grow { flex: 1; min-width: 140px; }
+    .muted { color: var(--muted); font-size: 12px; }
+
+    .btn { background: var(--p); color: #fff; padding: 10px 14px; border-radius: 11px; font-size: 12.5px; font-weight: 800; }
+    .btn.soft { background: var(--p-soft); color: var(--p); }
+    .btn.good { background: var(--a-soft); color: var(--a); }
+    .btn.warn { background: var(--warn-soft); color: var(--warn); }
+    .btn.bad { background: var(--bad-soft); color: var(--bad); }
+    .btn.mini { padding: 6px 10px; font-size: 11px; border-radius: 9px; }
+
+    .subj-card {
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 15px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .subj-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; background: var(--p-soft); color: var(--p);
+    }
+
+    .item { padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: 0; }
+    .item.done .t-title { text-decoration: line-through; color: var(--muted); }
+
+    .timer-box {
+      text-align: center; background: var(--card-2); border: 1px solid var(--line);
+      border-radius: 16px; padding: 16px;
+    }
+    .timer-num { font-size: 42px; font-weight: 900; font-variant-numeric: tabular-nums; margin: 6px 0 12px; }
+
+    .omr-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line);
+      margin-bottom: 7px; font-size: 13px;
+    }
+    .omr-opts { display: flex; gap: 6px; }
+    .omr-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line);
+      background: var(--card); color: var(--ink); font-weight: 800; font-size: 12px;
+    }
+    .omr-btn.selected { background: var(--p); color: #fff; border-color: var(--p); }
+    .omr-btn.correct { background: var(--a); color: #fff; border-color: var(--a); }
+    .omr-btn.wrong { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+    .note-box {
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 14px;
+      padding: 12px; margin-bottom: 10px;
+    }
+
+    .empty { text-align: center; color: var(--muted); padding: 18px 8px; font-size: 12.5px; }
+
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+      background: var(--card); border-top: 1px solid var(--line);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+    .nav-grid { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .nav-grid button {
+      background: transparent; color: var(--muted); padding: 6px 4px;
+      border-radius: 11px; font-size: 10.5px; font-weight: 750;
+    }
+    .nav-grid button.active { background: var(--p-soft); color: var(--p); }
+    .nav-grid em { display: block; font-style: normal; font-size: 16px; }
+
+    .toast {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(30px);
+      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 750; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo-box">SS</div>
+        <div>
+          <h1>Study System</h1>
+          <small id="headerSub">Class 10 Matric Preparation · 6 Subjects</small>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="ghost-btn" id="openPwBtn">PW Live</button>
+        <button type="button" class="ghost-btn" id="themeBtn">🌓</button>
+      </div>
+    </header>
+
+    <!-- HOME / DASHBOARD -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div style="font-size:11px; font-weight:800; letter-spacing:0.07em; opacity:0.9;">STUDY SYSTEM • MATRIC DASHBOARD</div>
+        <h2>आज की पढ़ाई और सिलेबस प्रोग्रेस</h2>
+        <p id="todayDateLabel"></p>
+        <div class="stats-4">
+          <div class="stat"><b id="statDone">0</b><small>पूरे लक्ष्य</small></div>
+          <div class="stat"><b id="statPending">0</b><small>बाकी लक्ष्य</small></div>
+          <div class="stat"><b id="statFocusMin">0m</b><small>फोकस समय</small></div>
+          <div class="stat"><b id="statPct">0%</b><small>कुल प्रगति</small></div>
+        </div>
+        <div class="bar"><i id="progressBarFill" style="width:0%"></i></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="row between" style="margin-bottom:8px;">
+            <h3 style="margin:0;">⏱️ स्टडी फोकस टाइमर</h3>
+            <span class="muted" id="sessionCountLabel">0 सेशन पूरे</span>
+          </div>
+          <div class="timer-box">
+            <div class="row" style="justify-content:center; margin-bottom:6px;">
+              <button type="button" class="btn soft mini" data-preset="25">25 Min</button>
+              <button type="button" class="btn soft mini" data-preset="45">45 Min</button>
+              <button type="button" class="btn soft mini" data-preset="60">60 Min</button>
+            </div>
+            <div class="timer-num" id="timerDisplay">25:00</div>
+            <div class="row" style="justify-content:center;">
+              <button type="button" class="btn good mini" id="timerStartBtn">▶ शुरू करें</button>
+              <button type="button" class="btn warn mini" id="timerPauseBtn">⏸ रोकें</button>
+              <button type="button" class="btn bad mini" id="timerResetBtn">↺ रीसेट</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between" style="margin-bottom:8px;">
+            <h3 style="margin:0;">📚 6 मुख्य विषय (Subjects)</h3>
+            <button type="button" class="btn soft mini" id="goSubjectsBtn">पूरा देखें →</button>
+          </div>
+          <div id="homeSubjectsSummary"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between" style="margin-bottom:8px;">
+          <h3 style="margin:0;">📌 आज के स्टडी टास्क</h3>
+          <button type="button" class="btn mini" id="goTasksBtn">+ नया टास्क</button>
+        </div>
+        <div id="homeTaskList"></div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS (6 MAIN SUBJECTS) -->
+    <section class="page" id="page-subjects">
+      <div class="card">
+        <h3>📚 मुख्य 6 विषय — सिलेबस और रिवीजन</h3>
+        <div class="muted" style="margin-bottom:12px;">Science, SST, English, Sanskrit, Hindi और Math के चैप्टर/टॉपिक पूरे करें।</div>
+        <div class="grid3" id="subjectsGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>+ विषय के लिए नया टॉपिक जोड़ें</h3>
+        <form id="topicForm" class="row">
+          <select class="field" id="topicSubjectSelect" style="width:auto;">
+            <option value="Science">Science</option>
+            <option value="SST">SST</option>
+            <option value="English">English</option>
+            <option value="Sanskrit">Sanskrit</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Math">Math</option>
+          </select>
+          <input type="text" class="field grow" id="topicTitleInput" required placeholder="अध्याय या टॉपिक का नाम लिखें..." />
+          <button type="submit" class="btn">जोड़ें</button>
+        </form>
+        <div id="topicsList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- TASKS & ROUTINE -->
+    <section class="page" id="page-tasks">
+      <div class="card">
+        <h3>📝 दैनिक स्टडी टास्क और रूटीन</h3>
+        <form id="taskForm">
+          <div class="grid2" style="margin-bottom:8px;">
+            <input type="text" class="field" id="taskTitle" required placeholder="टास्क (जैसे: Math Exercise 4.2, Science Numericals)" />
+            <select class="field" id="taskSubject">
+              <option value="Science">Science</option>
+              <option value="SST">SST</option>
+              <option value="English">English</option>
+              <option value="Sanskrit">Sanskrit</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Math">Math</option>
+              <option value="Routine">Daily Routine</option>
+            </select>
+          </div>
+          <div class="row">
+            <input type="text" class="field grow" id="taskNote" placeholder="नोट या समय (जैसे: शाम 5 बजे)" />
+            <button type="submit" class="btn">सेव करें</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="row between" style="margin-bottom:8px;">
+          <h3 style="margin:0;">सभी टास्क</h3>
+          <select class="field" id="taskFilter" style="width:auto;">
+            <option value="all">सभी विषय</option>
+            <option value="Science">Science</option>
+            <option value="SST">SST</option>
+            <option value="English">English</option>
+            <option value="Sanskrit">Sanskrit</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Math">Math</option>
+            <option value="Routine">Daily Routine</option>
+          </select>
+        </div>
+        <div id="allTasksList"></div>
+      </div>
+    </section>
+
+    <!-- OMR OBJECTIVE PRACTICE -->
+    <section class="page" id="page-omr">
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px;">
+          <h3 style="margin:0;">🔘 Objective OMR Practice Sheet</h3>
+          <span class="btn soft mini" id="omrScoreBadge">स्कोर: 0 / 10</span>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <select class="field" id="omrSubjectSelect" style="width:auto;">
+            <option value="Science">Science Objective</option>
+            <option value="Math">Math Objective</option>
+            <option value="SST">SST Objective</option>
+            <option value="Hindi">Hindi Objective</option>
+            <option value="Sanskrit">Sanskrit Objective</option>
+            <option value="English">English Objective</option>
+          </select>
+          <button type="button" class="btn good mini" id="checkOmrBtn">✓ आंसर चेक करें</button>
+          <button type="button" class="btn bad mini" id="clearOmrBtn">↺ साफ़ करें</button>
+        </div>
+        <div id="omrSheetContainer"></div>
+      </div>
+    </section>
+
+    <!-- NOTES & BACKUP -->
+    <section class="page" id="page-notes">
+      <div class="card">
+        <h3>📒 शॉर्ट नोट्स / रिवीजन पॉइंट्स</h3>
+        <div class="row" style="margin-bottom:8px;">
+          <select class="field" id="noteSubject" style="width:auto;">
+            <option value="Science">Science</option>
+            <option value="SST">SST</option>
+            <option value="English">English</option>
+            <option value="Sanskrit">Sanskrit</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Math">Math</option>
+          </select>
+          <input type="text" class="field grow" id="noteTitle" placeholder="शीर्षक (जैसे: प्रकाश के नियम, द्विघात सूत्र)" />
+        </div>
+        <textarea class="field" id="noteBody" rows="3" placeholder="यहाँ मुख्य बिंदु या सूत्र लिखें..."></textarea>
+        <div class="row" style="margin-top:8px;">
+          <button type="button" class="btn" id="saveNoteBtn">नोट सेव करें</button>
+        </div>
+        <div id="notesList" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>💾 डेटा बैकअप और रीसेट</h3>
+        <div class="row">
+          <button type="button" class="btn soft" id="exportJsonBtn">⬇ JSON बैकअप</button>
+          <label class="btn soft" for="importJsonInput" style="cursor:pointer;">⬆ JSON इम्पोर्ट</label>
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+          <button type="button" class="btn bad" id="resetAllBtn">रीसेट</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom">
+    <div class="nav-grid" id="navBar">
+      <button type="button" class="active" data-page="home"><em>🏠</em>होम</button>
+      <button type="button" data-page="subjects"><em>📚</em>विषय</button>
+      <button type="button" data-page="tasks"><em>📝</em>टास्क</button>
+      <button type="button" data-page="omr"><em>🔘</em>OMR</button>
+      <button type="button" data-page="notes"><em>📒</em>नोट्स</button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toastBox">अपडेट हो गया</div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "study_system_html_v1";
+      const SUBJECTS = ["Science", "SST", "English", "Sanskrit", "Hindi", "Math"];
+
+      const ANSWER_KEY = {
+        Science: ["A", "B", "C", "A", "D", "B", "C", "A", "B", "C"],
+        Math:    ["B", "C", "A", "D", "B", "A", "C", "D", "B", "A"],
+        SST:     ["C", "A", "B", "D", "A", "C", "B", "D", "A", "C"],
+        Hindi:   ["A", "C", "B", "D", "C", "A", "B", "D", "C", "A"],
+        Sanskrit:["B", "D", "A", "C", "B", "D", "A", "C", "B", "D"],
+        English: ["C", "B", "D", "A", "C", "B", "A", "D", "C", "B"]
+      };
+
+      const DEFAULTS = {
+        dark: false,
+        focusMinutesTotal: 0,
+        completedSessions: 0,
+        tasks: [
+          { id: "tk1", title: "Science: प्रकाश का परावर्तन और अपवर्तन नोट्स रिवीजन", subject: "Science", note: "शाम 5:00", done: false },
+          { id: "tk2", title: "Math: द्विघात समीकरण (Quadratic Equations) अभ्यास", subject: "Math", note: "शाम 6:30", done: false },
+          { id: "tk3", title: "SST: यूरोप में राष्ट्रवाद मुख्य तिथियाँ", subject: "SST", note: "रात 8:00", done: false },
+          { id: "tk4", title: "दैनिक रिवीजन और रात में समय पर सोना", subject: "Routine", note: "दैनिक", done: false }
+        ],
+        topics: [
+          { id: "tp1", subject: "Science", title: "रासायनिक अभिक्रियाएँ एवं समीकरण", done: false },
+          { id: "tp2", subject: "Math", title: "त्रिकोणमिति का परिचय", done: false },
+          { id: "tp3", subject: "SST", title: "भारत में राष्ट्रवाद", done: false },
+          { id: "tp4", subject: "Hindi", title: "गद्य और काव्य खंड मुख्य प्रश्न", done: false },
+          { id: "tp5", subject: "Sanskrit", title: "संस्कृत अनुवाद और व्याकरण", done: false },
+          { id: "tp6", subject: "English", title: "Prose, Poetry और Grammar Practice", done: false }
+        ],
+        notes: [
+          { id: "nt1", subject: "Math", title: "द्विघात सूत्र (Quadratic Formula)", body: "x = [-b ± √(b² - 4ac)] / 2a, विविक्तकर D = b² - 4ac", date: "आज" }
+        ],
+        omrSelections: {},
+        omrChecked: false
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULTS));
+          return { ...JSON.parse(JSON.stringify(DEFAULTS)), ...JSON.parse(raw) };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULTS));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function esc(s) {
+        return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      // Theme & Navigation
+      function applyTheme() {
+        document.body.classList.toggle("dark", !!state.dark);
+      }
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        state.dark = !state.dark;
+        saveState();
+        applyTheme();
+      });
+
+      document.getElementById("openPwBtn").addEventListener("click", () => {
+        window.open("https://www.pw.live", "_blank", "noopener");
+      });
+
+      function switchPage(pageId) {
+        document.querySelectorAll(".page").forEach((p) => p.classList.toggle("active", p.id === "page-" + pageId));
+        document.querySelectorAll("#navBar button").forEach((b) => b.classList.toggle("active", b.dataset.page === pageId));
+        renderAll();
+      }
+
+      document.querySelectorAll("#navBar button").forEach((btn) => {
+        btn.addEventListener("click", () => switchPage(btn.dataset.page));
+      });
+      document.getElementById("goSubjectsBtn").addEventListener("click", () => switchPage("subjects"));
+      document.getElementById("goTasksBtn").addEventListener("click", () => switchPage("tasks"));
+
+      // Study Timer
+      let selectedPresetMin = 25;
+      let remainingSec = 25 * 60;
+      let timerInterval = null;
+
+      function formatSec(s) {
+        const m = Math.floor(Math.max(0, s) / 60);
+        const sec = Math.max(0, s) % 60;
+        return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+      }
+
+      function renderTimer() {
+        document.getElementById("timerDisplay").textContent = formatSec(remainingSec);
+        document.getElementById("sessionCountLabel").textContent = `${state.completedSessions || 0} सेशन पूरे`;
+        document.getElementById("statFocusMin").textContent = `${state.focusMinutesTotal || 0}m`;
+      }
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          selectedPresetMin = Number(btn.dataset.preset);
+          remainingSec = selectedPresetMin * 60;
+          renderTimer();
+        });
+      });
+
+      document.getElementById("timerStartBtn").addEventListener("click", () => {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+          if (remainingSec > 0) {
+            remainingSec -= 1;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            state.completedSessions = (state.completedSessions || 0) + 1;
+            state.focusMinutesTotal = (state.focusMinutesTotal || 0) + selectedPresetMin;
+            remainingSec = selectedPresetMin * 60;
+            saveState();
+            renderTimer();
+            toast(`फोकस सेशन पूरा! (+${selectedPresetMin} मिनट)`);
+          }
+        }, 1000);
+        toast("टाइमर शुरू हो गया");
+      });
+
+      document.getElementById("timerPauseBtn").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        toast("टाइमर रोका गया");
+      });
+
+      document.getElementById("timerResetBtn").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        remainingSec = selectedPresetMin * 60;
+        renderTimer();
+        toast("टाइमर रीसेट हुआ");
+      });
+
+      // Renderers
+      function renderHome() {
+        document.getElementById("todayDateLabel").textContent = new Date().toLocaleDateString("hi-IN", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        });
+
+        const doneCount = state.tasks.filter((t) => t.done).length;
+        const totalCount = state.tasks.length;
+        const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+        document.getElementById("statDone").textContent = doneCount;
+        document.getElementById("statPending").textContent = totalCount - doneCount;
+        document.getElementById("statPct").textContent = pct + "%";
+        document.getElementById("progressBarFill").style.width = pct + "%";
+
+        const subjHtml = SUBJECTS.map((sub) => {
+          const subTopics = state.topics.filter((tp) => tp.subject === sub);
+          const subDone = subTopics.filter((tp) => tp.done).length;
+          return `<div class="row between" style="padding:4px 0; border-bottom:1px solid var(--line); font-size:13px;">
+            <b>${esc(sub)}</b>
+            <span class="muted">${subDone}/${subTopics.length} टॉपिक</span>
+          </div>`;
+        }).join("");
+        document.getElementById("homeSubjectsSummary").innerHTML = subjHtml;
+
+        const tEl = document.getElementById("homeTaskList");
+        if (!state.tasks.length) {
+          tEl.innerHTML = `<div class="empty">अभी कोई टास्क नहीं है।</div>`;
+        } else {
+          tEl.innerHTML = state.tasks.slice(0, 6).map((t) => `
+            <div class="item ${t.done ? "done" : ""}">
+              <div class="row between">
+                <label class="row grow" style="cursor:pointer;">
+                  <input type="checkbox" ${t.done ? "checked" : ""} onchange="window.__toggleTask('${esc(t.id)}')" />
+                  <span class="t-title"><b>${esc(t.title)}</b> <span class="subj-tag">${esc(t.subject)}</span></span>
+                </label>
+                <span class="muted">${esc(t.note || "")}</span>
+              </div>
+            </div>
+          `).join("");
+        }
+      }
+
+      function renderSubjects() {
+        const grid = document.getElementById("subjectsGrid");
+        grid.innerHTML = SUBJECTS.map((sub) => {
+          const list = state.topics.filter((x) => x.subject === sub);
+          const done = list.filter((x) => x.done).length;
+          return `
+            <div class="subj-card">
+              <div>
+                <span class="subj-tag">मुख्य विषय</span>
+                <h4 style="margin:6px 0 2px; font-size:16px;">${esc(sub)}</h4>
+                <div class="muted">${done} / ${list.length} टॉपिक पूरे</div>
+              </div>
+              <button type="button" class="btn soft mini" onclick="window.__quickAddTopic('${esc(sub)}')">+ टॉपिक जोड़ें</button>
+            </div>
+          `;
+        }).join("");
+
+        const tList = document.getElementById("topicsList");
+        if (!state.topics.length) {
+          tList.innerHTML = `<div class="empty">कोई टॉपिक नहीं जोड़ा गया है।</div>`;
+        } else {
+          tList.innerHTML = state.topics.map((tp) => `
+            <div class="item ${tp.done ? "done" : ""}">
+              <div class="row between">
+                <label class="row grow" style="cursor:pointer;">
+                  <input type="checkbox" ${tp.done ? "checked" : ""} onchange="window.__toggleTopic('${esc(tp.id)}')" />
+                  <span class="t-title"><span class="subj-tag">${esc(tp.subject)}</span> <b>${esc(tp.title)}</b></span>
+                </label>
+                <button type="button" class="btn bad mini" onclick="window.__delTopic('${esc(tp.id)}')">हटाएँ</button>
+              </div>
+            </div>
+          `).join("");
+        }
+      }
+
+      function renderTasksPage() {
+        const filter = document.getElementById("taskFilter").value;
+        const items = state.tasks.filter((t) => filter === "all" || t.subject === filter);
+        const el = document.getElementById("allTasksList");
+        if (!items.length) {
+          el.innerHTML = `<div class="empty">इस फ़िल्टर में कोई टास्क नहीं है।</div>`;
+          return;
+        }
+        el.innerHTML = items.map((t) => `
+          <div class="item ${t.done ? "done" : ""}">
+            <div class="row between">
+              <label class="row grow" style="cursor:pointer;">
+                <input type="checkbox" ${t.done ? "checked" : ""} onchange="window.__toggleTask('${esc(t.id)}')" />
+                <span class="t-title"><b>${esc(t.title)}</b> <span class="muted">(${esc(t.subject)}${t.note ? " · " + esc(t.note) : ""})</span></span>
+              </label>
+              <button type="button" class="btn bad mini" onclick="window.__delTask('${esc(t.id)}')">हटाएँ</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function renderOmr() {
+        const sub = document.getElementById("omrSubjectSelect").value;
+        const keyArr = ANSWER_KEY[sub] || ANSWER_KEY.Science;
+        const subSel = state.omrSelections[sub] || {};
+        const container = document.getElementById("omrSheetContainer");
+
+        let correctCount = 0;
+        let html = "";
+        for (let i = 0; i < 10; i++) {
+          const picked = subSel[i] || "";
+          const ans = keyArr[i];
+          if (state.omrChecked && picked === ans) correctCount += 1;
+
+          const optsHtml = ["A", "B", "C", "D"].map((opt) => {
+            let cls = "omr-btn";
+            if (picked === opt) cls += " selected";
+            if (state.omrChecked) {
+              if (opt === ans) cls += " correct";
+              else if (picked === opt && picked !== ans) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" onclick="window.__pickOmr('${esc(sub)}', ${i}, '${opt}')">${opt}</button>`;
+          }).join("");
+
+          html += `
+            <div class="omr-row">
+              <b>Q${i + 1}.</b>
+              <div class="omr-opts">${optsHtml}</div>
+              <span class="muted">${state.omrChecked ? `Ans: <b>${ans}</b>` : (picked ? `चयन: ${picked}` : "—")}</span>
+            </div>
+          `;
+        }
+        container.innerHTML = html;
+        document.getElementById("omrScoreBadge").textContent = `स्कोर: ${state.omrChecked ? correctCount : 0} / 10`;
+      }
+
+      function renderNotes() {
+        const el = document.getElementById("notesList");
+        if (!state.notes.length) {
+          el.innerHTML = `<div class="empty">अभी कोई नोट सेव नहीं है।</div>`;
+          return;
+        }
+        el.innerHTML = state.notes.map((n) => `
+          <div class="note-box">
+            <div class="row between">
+              <div><span class="subj-tag">${esc(n.subject)}</span> <b style="font-size:14px;">${esc(n.title)}</b></div>
+              <button type="button" class="btn bad mini" onclick="window.__delNote('${esc(n.id)}')">हटाएँ</button>
+            </div>
+            <div style="margin-top:6px; font-size:13px; white-space:pre-line;">${esc(n.body)}</div>
+          </div>
+        `).join("");
+      }
+
+      // Global helpers for inline handlers
+      window.__toggleTask = (id) => {
+        const t = state.tasks.find((x) => x.id === id);
+        if (!t) return;
+        t.done = !t.done;
+        saveState();
+        renderAll();
+      };
+
+      window.__delTask = (id) => {
+        state.tasks = state.tasks.filter((x) => x.id !== id);
+        saveState();
+        renderAll();
+        toast("टास्क हटाया गया");
+      };
+
+      window.__toggleTopic = (id) => {
+        const tp = state.topics.find((x) => x.id === id);
+        if (!tp) return;
+        tp.done = !tp.done;
+        saveState();
+        renderAll();
+      };
+
+      window.__delTopic = (id) => {
+        state.topics = state.topics.filter((x) => x.id !== id);
+        saveState();
+        renderAll();
+      };
+
+      window.__quickAddTopic = (sub) => {
+        document.getElementById("topicSubjectSelect").value = sub;
+        document.getElementById("topicTitleInput").focus();
+        toast(`${sub} के लिए टॉपिक नाम लिखें`);
+      };
+
+      window.__pickOmr = (sub, qIdx, opt) => {
+        if (!state.omrSelections[sub]) state.omrSelections[sub] = {};
+        state.omrSelections[sub][qIdx] = state.omrSelections[sub][qIdx] === opt ? "" : opt;
+        state.omrChecked = false;
+        saveState();
+        renderOmr();
+      };
+
+      window.__delNote = (id) => {
+        state.notes = state.notes.filter((x) => x.id !== id);
+        saveState();
+        renderNotes();
+        toast("नोट हटाया गया");
+      };
+
+      // Forms & Buttons
+      document.getElementById("taskForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("taskTitle").value.trim();
+        if (!title) return;
+        state.tasks.unshift({
+          id: "tk_" + Date.now(),
+          title,
+          subject: document.getElementById("taskSubject").value,
+          note: document.getElementById("taskNote").value.trim(),
+          done: false
+        });
+        document.getElementById("taskForm").reset();
+        saveState();
+        renderAll();
+        toast("टास्क सेव हो गया");
+      });
+
+      document.getElementById("taskFilter").addEventListener("change", renderTasksPage);
+
+      document.getElementById("topicForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("topicTitleInput").value.trim();
+        if (!title) return;
+        state.topics.unshift({
+          id: "tp_" + Date.now(),
+          subject: document.getElementById("topicSubjectSelect").value,
+          title,
+          done: false
+        });
+        document.getElementById("topicTitleInput").value = "";
+        saveState();
+        renderAll();
+        toast("टॉपिक जोड़ा गया");
+      });
+
+      document.getElementById("omrSubjectSelect").addEventListener("change", () => {
+        state.omrChecked = false;
+        renderOmr();
+      });
+
+      document.getElementById("checkOmrBtn").addEventListener("click", () => {
+        state.omrChecked = true;
+        saveState();
+        renderOmr();
+        toast("OMR आंसर की से जाँच पूरी");
+      });
+
+      document.getElementById("clearOmrBtn").addEventListener("click", () => {
+        const sub = document.getElementById("omrSubjectSelect").value;
+        state.omrSelections[sub] = {};
+        state.omrChecked = false;
+        saveState();
+        renderOmr();
+        toast("OMR शीट रीसेट हुई");
+      });
+
+      document.getElementById("saveNoteBtn").addEventListener("click", () => {
+        const title = document.getElementById("noteTitle").value.trim();
+        const body = document.getElementById("noteBody").value.trim();
+        if (!title && !body) {
+          toast("कृपया शीर्षक या नोट लिखें");
+          return;
+        }
+        state.notes.unshift({
+          id: "nt_" + Date.now(),
+          subject: document.getElementById("noteSubject").value,
+          title: title || "रिवीजन नोट",
+          body,
+          date: new Date().toLocaleDateString("hi-IN")
+        });
+        document.getElementById("noteTitle").value = "";
+        document.getElementById("noteBody").value = "";
+        saveState();
+        renderNotes();
+        toast("नोट सेव हो गया");
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `study-system-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        toast("JSON बैकअप डाउनलोड हुआ");
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            state = { ...JSON.parse(JSON.stringify(DEFAULTS)), ...parsed };
+            saveState();
+            applyTheme();
+            renderAll();
+            toast("JSON डेटा इम्पोर्ट हो गया");
+          } catch (err) {
+            toast("अमान्य JSON फ़ाइल");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        if (!confirm("क्या आप Study System का सारा डेटा रीसेट करना चाहते हैं?")) return;
+        state = JSON.parse(JSON.stringify(DEFAULTS));
+        saveState();
+        applyTheme();
+        renderAll();
+        toast("सारा डेटा रीसेट हो गया");
+      });
+
+      function renderAll() {
+        renderHome();
+        renderSubjects();
+        renderTasksPage();
+        renderOmr();
+        renderNotes();
+        renderTimer();
+      }
+
+      applyTheme();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
