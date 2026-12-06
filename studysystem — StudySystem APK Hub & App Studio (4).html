@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>studysystem — StudySystem APK Hub</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-blue-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-indigo-600/20 shrink-0">
+          S
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white truncate">studysystem</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800">
+              APK Hub
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            StudySystem APK Hub — Bihar Board Class 10 &amp; Study Apps
+          </p>
+        </div>
+      </a>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          id="ownerUnlockHeaderBtn"
+          class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 active:scale-[0.99] text-white shadow-sm transition"
+        >
+          <svg id="ownerLockIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <svg id="ownerUnlockIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+          </svg>
+          <span id="ownerHeaderBtnText">Admin / Owner Unlock</span>
+        </button>
+
+        <button
+          type="button"
+          id="themeToggleBtn"
+          aria-label="थीम बदलें"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-indigo-50/90 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 border-b border-slate-200/70 dark:border-slate-800/80 pt-10 pb-12 sm:pt-14 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100/80 dark:bg-indigo-950/90 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-semibold mb-5 border border-indigo-200/70 dark:border-indigo-800/70">
+            <span>studysystem</span>
+            <span>•</span>
+            <span>Direct APK Download &amp; Owner Studio</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            अपने स्टडी ऐप्स और नए <span class="text-indigo-600 dark:text-indigo-400">APK अपडेट्स</span> सीधे शेयर करें
+          </h1>
+
+          <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong>StudySystem APK Hub — Bihar Board Class 10 &amp; Study Apps</strong> से यूज़र्स आसानी से ऐप खोजकर APK डाउनलोड कर सकते हैं। पब्लिशिंग, URL जनरेशन और <strong>App ka HTML</strong> टूल केवल आपके Owner PIN से खुलते हैं।
+          </p>
+
+          <!-- Search Box -->
+          <div class="mt-8 max-w-2xl mx-auto">
+            <div class="relative flex items-center">
+              <svg class="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="ऐप, विषय (Science, SST, Math), वर्ज़न या अपडेट खोजें..."
+                class="w-full pl-12 pr-24 py-3.5 rounded-2xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm text-sm sm:text-base"
+              />
+              <button
+                type="button"
+                id="clearSearchBtn"
+                class="hidden right-3 absolute px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+              >
+                साफ़ करें
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filters -->
+          <div id="categoryFilters" class="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              data-category="All Apps"
+              class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition"
+            >
+              All Apps
+            </button>
+            <button
+              type="button"
+              data-category="PPlanner & Study Tools"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition"
+            >
+              PPlanner &amp; Study Tools
+            </button>
+            <button
+              type="button"
+              data-category="New Releases"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition"
+            >
+              New Releases
+            </button>
+            <button
+              type="button"
+              data-category="Updates"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition"
+            >
+              Updates
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+          <div class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-4 text-center">
+            <div id="totalAppsCount" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">1</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">कैटलॉग में ऐप्स</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-4 text-center">
+            <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">₹0</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">पब्लिश लागत</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-4 text-center">
+            <div class="text-2xl font-extrabold text-slate-900 dark:text-white">6 Subjects</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bihar Board Class 10</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-4 text-center">
+            <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">URL + HTML</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Owner Studio Tools</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Catalog Section -->
+    <section id="apps-catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            उपलब्ध ऐप्स और अपडेट्स
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            किसी ऐप का लिंक तैयार न होने पर <strong>APK इंस्टॉल गाइड</strong> खुलता है; असली APK या लोकल फ़ाइल जुड़ने पर सीधे डाउनलोड होता है।
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="openGuideBtn"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>APK इंस्टॉल गाइड</span>
+          </button>
+
+          <button
+            type="button"
+            id="loadSampleBtn"
+            class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-950 transition"
+          >
+            सैंपल ऐप्स लोड करें
+          </button>
+
+          <button
+            type="button"
+            id="resetDefaultAppsBtn"
+            class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition"
+          >
+            रीसेट करें
+          </button>
+        </div>
+      </div>
+
+      <!-- Apps Grid -->
+      <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/60 p-10 text-center mt-6">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center mx-auto mb-3 font-bold text-lg">
+          ?
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white">कोई मैचिंग ऐप नहीं मिला</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          कृपया दूसरा शब्द खोजें या <strong>All Apps</strong> फ़िल्टर चुनें।
+        </p>
+      </div>
+    </section>
+
+    <!-- Owner-Only Publish Studio -->
+    <section id="publish-studio" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800">
+      <!-- Studio Header -->
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 mb-2">
+            Owner Only • Creator Publish Studio
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            APK पब्लिशर, URL जनरेटर और "App ka HTML"
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">
+            यहाँ से आप सही <strong>GitHub Release / APK URL</strong> बना सकते हैं, लोकल <code>.apk</code> फ़ाइल चुनकर तुरंत टेस्ट कर सकते हैं, ऐप पब्लिश/अपडेट कर सकते हैं, और स्वतंत्र <strong>HTML App / Landing Page</strong> कोड तैयार कर सकते हैं।
+          </p>
+        </div>
+        <button
+          type="button"
+          id="lockStudioBtn"
+          class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800 transition self-start sm:self-auto"
+        >
+          <span>Studio लॉक करें</span>
+        </button>
+      </div>
+
+      <!-- 1. APK & GitHub Release URL Generator -->
+      <div class="mb-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Step 1 • URL &amp; APK Link Helper
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+              APK &amp; GitHub Release URL Generator
+            </h3>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            404 एरर से बचने के लिए सही GitHub username, repo, tag और .apk नाम भरें
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="ghUsername" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+              GitHub Username
+            </label>
+            <input
+              type="text"
+              id="ghUsername"
+              value="your-github-username"
+              placeholder="जैसे: praveen-study"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label for="ghRepo" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+              Repository Name
+            </label>
+            <input
+              type="text"
+              id="ghRepo"
+              value="pplanner-releases"
+              placeholder="जैसे: pplanner-releases"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label for="ghTag" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+              Release Tag / Version
+            </label>
+            <input
+              type="text"
+              id="ghTag"
+              value="v1.0.0"
+              placeholder="जैसे: v1.0.0"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label for="ghApkFilename" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+              APK File Name (.apk)
+            </label>
+            <input
+              type="text"
+              id="ghApkFilename"
+              value="PPlanner-BoardTarget2027.apk"
+              placeholder="PPlanner-BoardTarget2027.apk"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+        </div>
+
+        <!-- Generated URLs Box -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                Direct APK Download URL
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="copyDirectUrlBtn"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+                >
+                  कॉपी
+                </button>
+                <button
+                  type="button"
+                  id="applyDirectUrlBtn"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition"
+                >
+                  फ़ॉर्म में डालें
+                </button>
+              </div>
+            </div>
+            <p id="generatedDirectUrl" class="text-xs sm:text-sm font-mono break-all text-slate-800 dark:text-slate-200"></p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                GitHub Release Page URL
+              </span>
+              <button
+                type="button"
+                id="copyReleasePageUrlBtn"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+              >
+                कॉपी
+              </button>
+            </div>
+            <p id="generatedReleasePageUrl" class="text-xs sm:text-sm font-mono break-all text-slate-800 dark:text-slate-200"></p>
+          </div>
+        </div>
+
+        <!-- Local .apk File Picker & Blob Preview Helper -->
+        <div class="mt-5 p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/70 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+              Local .apk File / Blob Preview Helper (ब्राउज़र में तुरंत टेस्ट करें)
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+              फोन या कंप्यूटर से अपनी <code class="font-semibold">.apk</code> फ़ाइल चुनें—फ़ाइल नाम अपने आप भर जाएगा और एक लोकल Blob लिंक बनेगा जिससे आप तुरंत डाउनलोड टेस्ट कर सकते हैं।
+            </p>
+            <p id="localApkStatus" class="text-xs font-semibold text-indigo-700 dark:text-indigo-300 mt-1"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label
+              for="localApkFileInput"
+              class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold transition"
+            >
+              <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+              </svg>
+              <span>.apk फ़ाइल चुनें</span>
+            </label>
+            <input type="file" id="localApkFileInput" accept=".apk,application/vnd.android.package-archive" class="hidden" />
+            <button
+              type="button"
+              id="useBlobLinkBtn"
+              disabled
+              class="disabled:opacity-45 disabled:cursor-not-allowed px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition"
+            >
+              Blob लिंक फ़ॉर्म में लगाएँ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. App & Update Publisher Form + Backup/Setup Guide -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                Step 2 • Catalog Publisher
+              </span>
+              <h3 id="formHeading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+                नया ऐप / अपडेट जोड़ें
+              </h3>
+            </div>
+            <button
+              type="button"
+              id="cancelEditBtn"
+              class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+            >
+              एडिट रद्द करें
+            </button>
+          </div>
+
+          <form id="publishAppForm" class="space-y-4">
+            <input type="hidden" id="editingAppId" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="appName" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  ऐप का नाम *
+                </label>
+                <input
+                  type="text"
+                  id="appName"
+                  required
+                  value="PPlanner (BoardTarget2027)"
+                  placeholder="जैसे: PPlanner (BoardTarget2027)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label for="appCategory" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  कैटेगरी *
+                </label>
+                <select
+                  id="appCategory"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="PPlanner & Study Tools">PPlanner &amp; Study Tools</option>
+                  <option value="New Releases">New Releases</option>
+                  <option value="Updates">Updates</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="appVersion" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  वर्ज़न *
+                </label>
+                <input
+                  type="text"
+                  id="appVersion"
+                  required
+                  value="v1.0.0"
+                  placeholder="जैसे: v1.0.0"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label for="appSize" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  फ़ाइल साइज *
+                </label>
+                <input
+                  type="text"
+                  id="appSize"
+                  required
+                  value="9.2 MB"
+                  placeholder="जैसे: 9.2 MB"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label for="appBadge" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  आइकन लेटर
+                </label>
+                <input
+                  type="text"
+                  id="appBadge"
+                  maxlength="2"
+                  value="PP"
+                  placeholder="PP"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="apkUrl" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  APK / Release डाउनलोड लिंक (वैकल्पिक यदि अभी तैयार नहीं)
+                </label>
+                <input
+                  type="text"
+                  id="apkUrl"
+                  placeholder="https://github.com/<user>/<repo>/releases/download/v1.0.0/app.apk"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label for="storeUrl" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  स्टडी स्टोर / रिसोर्स लिंक (वैकल्पिक)
+                </label>
+                <input
+                  type="url"
+                  id="storeUrl"
+                  placeholder="https://www.pw.live या स्टडी सामग्री लिंक"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="appDescription" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                ऐप विवरण *
+              </label>
+              <textarea
+                id="appDescription"
+                rows="3"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >Bihar Board Class 10 (Science, SST, English, Sanskrit, Hindi, Math) स्टडी प्लानर, प्रोग्रेस ट्रैकर, PW/YouTube एक्सेस और स्टडी स्टोर सेक्शन।</textarea>
+            </div>
+
+            <div>
+              <label for="updateNotes" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                अपडेट / Changelog नोट्स *
+              </label>
+              <input
+                type="text"
+                id="updateNotes"
+                required
+                value="कैटलॉग तैयार — अपना असली GitHub Release APK लिंक या HTML ऐप यहाँ से पब्लिश करें।"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <button
+                type="submit"
+                id="submitAppBtn"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition"
+              >
+                <span>पोर्टल पर पब्लिश करें</span>
+              </button>
+
+              <button
+                type="button"
+                id="exportJsonBtn"
+                class="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+              >
+                JSON कॉपी करें
+              </button>
+
+              <button
+                type="button"
+                id="downloadJsonBtn"
+                class="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 transition"
+              >
+                JSON डाउनलोड
+              </button>
+
+              <label
+                for="importJsonInput"
+                class="cursor-pointer px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-950 transition"
+              >
+                JSON इम्पोर्ट
+              </label>
+              <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+            </div>
+          </form>
+        </div>
+
+        <!-- Setup Guide & Share Box -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+              404 एरर से बचने का सही तरीका
+            </h3>
+            <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <li class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                <strong class="text-slate-900 dark:text-white block">1. पहले GitHub पर Release पब्लिश करें:</strong>
+                जब तक GitHub Repository में उस tag (<code class="text-indigo-600 dark:text-indigo-400">v1.0.0</code>) और फ़ाइल नाम (<code class="text-indigo-600 dark:text-indigo-400">.apk</code>) के साथ Release पब्लिश न हो, तब तक डाउनलोड लिंक 404 दिखा सकता है।
+              </li>
+              <li class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                <strong class="text-slate-900 dark:text-white block">2. लोकल टेस्टिंग के लिए Blob लिंक:</strong>
+                ऊपर <strong>.apk फ़ाइल चुनें</strong> से फ़ाइल चुनकर <strong>Blob लिंक फ़ॉर्म में लगाएँ</strong> दबाएँ—इससे आप बिना सर्वर के ब्राउज़र में डाउनलोड फ्लो जांच सकते हैं।
+              </li>
+              <li class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                <strong class="text-slate-900 dark:text-white block">3. JSON बैकअप और इम्पोर्ट:</strong>
+                बदलाव सुरक्षित रखने के लिए JSON डाउनलोड करें या किसी दूसरे डिवाइस पर <strong>JSON इम्पोर्ट</strong> से लोड करें।
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white p-6 shadow-md">
+            <h3 class="text-lg font-bold">स्टूडेंट्स को भेजने का मैसेज</h3>
+            <p class="text-xs sm:text-sm text-indigo-100 mt-1.5 leading-relaxed">
+              यूज़र्स को पोर्टल का लिंक भेजें—उन्हें केवल ऐप सर्च करना है और उपलब्ध APK डाउनलोड करना है।
+            </p>
+            <button
+              type="button"
+              id="copyPortalShareBtn"
+              class="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs sm:text-sm font-bold transition"
+            >
+              <span>शेयर मैसेज कॉपी करें</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Standalone HTML App Generator ("App ka HTML") -->
+      <div class="mt-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Step 3 • Standalone Web App / Landing Wrapper
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+              App ka HTML (स्वतंत्र सिंगल-फ़ाइल HTML ऐप / डाउनलोड पेज)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              ऊपर फ़ॉर्म में दी गई ऐप जानकारी के आधार पर एक स्वच्छ, स्वयं-संपूर्ण <code class="text-indigo-600 dark:text-indigo-400">.html</code> फ़ाइल तैयार होती है—जिसे आप ब्राउज़र में खोलकर तुरंत टेस्ट कर सकते हैं या अलग पेज के रूप में शेयर कर सकते हैं।
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="regenerateHtmlBtn"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+            >
+              HTML अपडेट करें
+            </button>
+            <button
+              type="button"
+              id="copyStandaloneHtmlBtn"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+            >
+              HTML कॉपी करें
+            </button>
+            <button
+              type="button"
+              id="downloadStandaloneHtmlBtn"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition"
+            >
+              .html फ़ाइल डाउनलोड
+            </button>
+            <button
+              type="button"
+              id="previewStandaloneHtmlBtn"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white transition"
+            >
+              ब्राउज़र में खोलें
+            </button>
+          </div>
+        </div>
+
+        <textarea
+          id="standaloneHtmlOutput"
+          rows="12"
+          spellcheck="false"
+          class="w-full p-4 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-xs leading-relaxed border border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        ></textarea>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div>
+        <strong class="text-slate-900 dark:text-white">studysystem</strong> — StudySystem APK Hub — Bihar Board Class 10 &amp; Study Apps
+      </div>
+      <div>
+        Owner Studio Access: <button type="button" id="footerOwnerUnlockBtn" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Admin / Owner Unlock</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin / Owner Unlock Modal -->
+  <div
+    id="ownerUnlockModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ownerModalTitle"
+  >
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 mb-1.5">
+            Owner Only
+          </span>
+          <h3 id="ownerModalTitle" class="text-xl font-bold text-slate-900 dark:text-white">
+            Admin / Owner Unlock
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Publish Studio, URL Generator और App ka HTML खोलने के लिए Owner PIN दर्ज करें।
+          </p>
+        </div>
+        <button
+          type="button"
+          id="closeOwnerModalBtn"
+          aria-label="बंद करें"
+          class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="ownerPinForm" class="mt-5 space-y-4">
+        <div>
+          <label for="ownerPinInput" class="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+            Owner PIN
+          </label>
+          <input
+            type="password"
+            id="ownerPinInput"
+            inputmode="numeric"
+            autocomplete="off"
+            required
+            placeholder="PIN दर्ज करें"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
+            Default Owner PIN: <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold text-indigo-600 dark:text-indigo-400">2027</code>
+          </p>
+          <p id="ownerPinError" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 mt-1.5">
+            ग़लत PIN! कृपया सही PIN (2027) दर्ज करें।
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button
+            type="button"
+            id="cancelOwnerModalBtn"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+          >
+            रद्द करें
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+          >
+            Studio अनलॉक करें
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- APK Install Guide & Download Modal -->
+  <div
+    id="installModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 mb-1.5">
+            Android APK Install Guide
+          </span>
+          <h3 id="modalTitle" class="text-xl font-bold text-slate-900 dark:text-white">
+            APK डाउनलोड और इंस्टॉल गाइड
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="closeModalBtn"
+          aria-label="बंद करें"
+          class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="selectedAppBox" class="hidden mt-4 p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/70">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div id="modalAppName" class="font-bold text-slate-900 dark:text-white text-base truncate"></div>
+            <div id="modalAppMeta" class="text-xs text-slate-600 dark:text-slate-300 mt-0.5"></div>
+            <div id="modalAppUrlHint" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 break-all mt-1"></div>
+          </div>
+          <a
+            id="modalDirectDownloadLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0"
+          >
+            <span>APK डाउनलोड करें</span>
+          </a>
+        </div>
+        <p id="modalNoLinkNotice" class="hidden mt-3 text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/70 p-2.5 rounded-xl">
+          इस एंट्री के लिए अभी कोई सक्रिय APK लिंक या लोकल Blob फ़ाइल नहीं जोड़ी गई है। Owner PIN (2027) से Studio खोलकर URL Generator या Local .apk Picker से लिंक लगाएँ।
+        </p>
+      </div>
+
+      <ol class="mt-5 space-y-3 text-sm text-slate-700 dark:text-slate-300 list-decimal list-inside">
+        <li class="leading-relaxed">
+          <strong class="text-slate-900 dark:text-white">Chrome से APK डाउनलोड करें:</strong> यदि डाउनलोड बटन सक्रिय है तो उस पर टैप करें और फ़ाइल पूरी तरह डाउनलोड होने दें।
+        </li>
+        <li class="leading-relaxed">
+          <strong class="text-slate-900 dark:text-white">इंस्टॉल की अनुमति दें:</strong> पहली बार इंस्टॉल करते समय Android पूछे तो <em>Allow from this source</em> ऑन करें।
+        </li>
+        <li class="leading-relaxed">
+          <strong class="text-slate-900 dark:text-white">इंस्टॉल करके इस्तेमाल करें:</strong> डाउनलोड हुई <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">.apk</code> फ़ाइल खोलें और <strong>Install</strong> पर टैप करें।
+        </li>
+      </ol>
+
+      <div class="mt-6 flex justify-end">
+        <button
+          type="button"
+          id="doneModalBtn"
+          class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition"
+        >
+          समझ गया
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'studysystem_apps_v2';
+      const THEME_KEY = 'studysystem_theme_v1';
+      const OWNER_UNLOCK_KEY = 'studysystem_owner_unlocked_v1';
+      const OWNER_PIN = '2027';
+
+      // Clean default catalog without broken 404 placeholder URLs
+      const DEFAULT_APPS = [
+        {
+          id: 'pplanner-boardtarget-2027',
+          name: 'PPlanner (BoardTarget2027)',
+          badge: 'PP',
+          accentClass: 'from-indigo-600 to-blue-600',
+          category: 'PPlanner & Study Tools',
+          version: 'v1.0.0',
+          size: '9.2 MB',
+          updatedAt: '06 Dec 2026',
+          description:
+            'Bihar Board Class 10 (Science, SST, English, Sanskrit, Hindi, Math) स्टडी प्लानर, प्रोग्रेस ट्रैकर, PW/YouTube एक्सेस और स्टडी स्टोर सेक्शन।',
+          updateNotes:
+            'Owner Studio से अपना GitHub Release APK लिंक या लोकल .apk फ़ाइल जोड़कर लाइव करें।',
+          apkUrl: '',
+          storeUrl: 'https://www.pw.live',
+          highlights: ['Bihar Board Class 10', '6 Subjects', 'Study Store']
+        }
+      ];
+
+      // Optional sample entries loaded explicitly via "सैंपल ऐप्स लोड करें" button in Studio
+      const SAMPLE_EXTRA_APPS = [
+        {
+          id: 'sample-bihar-pyq-hub',
+          name: 'Bihar Class 10 PYQ & Formula Hub',
+          badge: 'PY',
+          accentClass: 'from-emerald-600 to-teal-600',
+          category: 'New Releases',
+          version: 'v1.0.0',
+          size: '6.8 MB',
+          updatedAt: '06 Dec 2026',
+          description:
+            'कक्षा 10 के लिए अध्यायवार महत्वपूर्ण सूत्र, वस्तुनिष्ठ अभ्यास सेट और क्विक रिवीजन नोट्स।',
+          updateNotes:
+            'सैंपल एंट्री — अपने असली APK लिंक के साथ एडिट करें या हटाएँ।',
+          apkUrl: '',
+          storeUrl: '',
+          highlights: ['Sample Entry', 'Class 10']
+        },
+        {
+          id: 'sample-daily-target-companion',
+          name: 'PPlanner Daily Target Companion',
+          badge: 'DT',
+          accentClass: 'from-violet-600 to-purple-600',
+          category: 'Updates',
+          version: 'v1.1.0',
+          size: '5.4 MB',
+          updatedAt: '06 Dec 2026',
+          description:
+            'दैनिक लक्ष्य चेकलिस्ट और रिवीजन रिमाइंडर के लिए हल्का स्टडी साथी ऐप।',
+          updateNotes:
+            'सैंपल अपडेट एंट्री — अपना वर्ज़न और APK लिंक अपडेट करें।',
+          apkUrl: '',
+          storeUrl: '',
+          highlights: ['Sample Update', 'Daily Plan']
+        }
+      ];
+
+      let apps = [];
+      let activeCategory = 'All Apps';
+      let searchQuery = '';
+      let isOwnerUnlocked = false;
+      let currentLocalBlobUrl = '';
+      let currentLocalFileName = '';
+
+      // DOM Elements
+      const appsGrid = document.getElementById('appsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const totalAppsCount = document.getElementById('totalAppsCount');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const categoryFilters = document.getElementById('categoryFilters');
+
+      const publishStudioSection = document.getElementById('publish-studio');
+      const publishAppForm = document.getElementById('publishAppForm');
+      const editingAppIdInput = document.getElementById('editingAppId');
+      const formHeading = document.getElementById('formHeading');
+      const submitAppBtn = document.getElementById('submitAppBtn');
+      const cancelEditBtn = document.getElementById('cancelEditBtn');
+      const loadSampleBtn = document.getElementById('loadSampleBtn');
+      const resetDefaultAppsBtn = document.getElementById('resetDefaultAppsBtn');
+
+      const exportJsonBtn = document.getElementById('exportJsonBtn');
+      const downloadJsonBtn = document.getElementById('downloadJsonBtn');
+      const importJsonInput = document.getElementById('importJsonInput');
+      const copyPortalShareBtn = document.getElementById('copyPortalShareBtn');
+
+      // URL Generator Elements
+      const ghUsernameInput = document.getElementById('ghUsername');
+      const ghRepoInput = document.getElementById('ghRepo');
+      const ghTagInput = document.getElementById('ghTag');
+      const ghApkFilenameInput = document.getElementById('ghApkFilename');
+      const generatedDirectUrlEl = document.getElementById('generatedDirectUrl');
+      const generatedReleasePageUrlEl = document.getElementById('generatedReleasePageUrl');
+      const copyDirectUrlBtn = document.getElementById('copyDirectUrlBtn');
+      const applyDirectUrlBtn = document.getElementById('applyDirectUrlBtn');
+      const copyReleasePageUrlBtn = document.getElementById('copyReleasePageUrlBtn');
+
+      // Local APK File / Blob Helper Elements
+      const localApkFileInput = document.getElementById('localApkFileInput');
+      const localApkStatus = document.getElementById('localApkStatus');
+      const useBlobLinkBtn = document.getElementById('useBlobLinkBtn');
+
+      // Standalone HTML Generator Elements
+      const standaloneHtmlOutput = document.getElementById('standaloneHtmlOutput');
+      const regenerateHtmlBtn = document.getElementById('regenerateHtmlBtn');
+      const copyStandaloneHtmlBtn = document.getElementById('copyStandaloneHtmlBtn');
+      const downloadStandaloneHtmlBtn = document.getElementById('downloadStandaloneHtmlBtn');
+      const previewStandaloneHtmlBtn = document.getElementById('previewStandaloneHtmlBtn');
+
+      // Owner Modal Elements
+      const ownerUnlockHeaderBtn = document.getElementById('ownerUnlockHeaderBtn');
+      const footerOwnerUnlockBtn = document.getElementById('footerOwnerUnlockBtn');
+      const lockStudioBtn = document.getElementById('lockStudioBtn');
+      const ownerLockIcon = document.getElementById('ownerLockIcon');
+      const ownerUnlockIcon = document.getElementById('ownerUnlockIcon');
+      const ownerHeaderBtnText = document.getElementById('ownerHeaderBtnText');
+      const ownerUnlockModal = document.getElementById('ownerUnlockModal');
+      const closeOwnerModalBtn = document.getElementById('closeOwnerModalBtn');
+      const cancelOwnerModalBtn = document.getElementById('cancelOwnerModalBtn');
+      const ownerPinForm = document.getElementById('ownerPinForm');
+      const ownerPinInput = document.getElementById('ownerPinInput');
+      const ownerPinError = document.getElementById('ownerPinError');
+
+      // Install Guide Modal Elements
+      const installModal = document.getElementById('installModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const doneModalBtn = document.getElementById('doneModalBtn');
+      const openGuideBtn = document.getElementById('openGuideBtn');
+      const selectedAppBox = document.getElementById('selectedAppBox');
+      const modalAppName = document.getElementById('modalAppName');
+      const modalAppMeta = document.getElementById('modalAppMeta');
+      const modalAppUrlHint = document.getElementById('modalAppUrlHint');
+      const modalDirectDownloadLink = document.getElementById('modalDirectDownloadLink');
+      const modalNoLinkNotice = document.getElementById('modalNoLinkNotice');
+
+      // Theme Elements
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+
+      function applyTheme(isDark) {
+        const root = document.documentElement;
+        if (isDark) {
+          root.classList.add('dark');
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        } else {
+          root.classList.remove('dark');
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        }
+      }
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (saved !== null) {
+            applyTheme(saved === 'dark');
+          } else {
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(prefersDark);
+          }
+        } catch (err) {
+          applyTheme(false);
+        }
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        applyTheme(nextDark);
+        try {
+          localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+        } catch (err) {
+          // Ignore storage failure
+        }
+      });
+
+      function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        const colors =
+          type === 'error'
+            ? 'bg-rose-600 text-white'
+            : type === 'info'
+            ? 'bg-indigo-600 text-white'
+            : 'bg-emerald-600 text-white';
+
+        toast.className = `${colors} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-auto transition-all duration-300`;
+        toast.textContent = message;
+        document.getElementById('toastContainer').appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function copyToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      // Catalog Persistence
+      function loadApps() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              apps = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          console.error('Error loading catalog:', err);
+        }
+        apps = DEFAULT_APPS.map((item) => ({ ...item }));
+      }
+
+      function saveApps() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+        } catch (err) {
+          showToast('ब्राउज़र स्टोरेज में सेव करने में त्रुटि हुई।', 'error');
+        }
+      }
+
+      // GitHub Release URL Generator
+      function sanitizeSegment(val, fallback) {
+        const cleaned = String(val || '').trim().replace(/^\/+|\/+$/g, '');
+        return cleaned || fallback;
+      }
+
+      function sanitizeFilename(val) {
+        let cleaned = String(val || '').trim().replace(/^\/+/, '');
+        if (!cleaned) cleaned = 'PPlanner-BoardTarget2027.apk';
+        if (!cleaned.toLowerCase().endsWith('.apk')) {
+          cleaned = `${cleaned}.apk`;
+        }
+        return cleaned;
+      }
+
+      function updateGeneratedUrls() {
+        const user = encodeURIComponent(sanitizeSegment(ghUsernameInput.value, 'your-github-username'));
+        const repo = encodeURIComponent(sanitizeSegment(ghRepoInput.value, 'pplanner-releases'));
+        const tag = encodeURIComponent(sanitizeSegment(ghTagInput.value, 'v1.0.0'));
+        const filename = encodeURIComponent(sanitizeFilename(ghApkFilenameInput.value));
+
+        const directUrl = `https://github.com/${user}/${repo}/releases/download/${tag}/${filename}`;
+        const releasePageUrl = `https://github.com/${user}/${repo}/releases/tag/${tag}`;
+
+        generatedDirectUrlEl.textContent = directUrl;
+        generatedReleasePageUrlEl.textContent = releasePageUrl;
+
+        const versionInput = document.getElementById('appVersion');
+        const rawTag = sanitizeSegment(ghTagInput.value, '');
+        if (versionInput && rawTag && !document.getElementById('editingAppId').value) {
+          versionInput.value = rawTag;
+        }
+      }
+
+      [ghUsernameInput, ghRepoInput, ghTagInput, ghApkFilenameInput].forEach((input) => {
+        input.addEventListener('input', updateGeneratedUrls);
+      });
+
+      copyDirectUrlBtn.addEventListener('click', () => {
+        if (copyToClipboard(generatedDirectUrlEl.textContent)) {
+          showToast('Direct APK Download URL कॉपी हो गया।', 'success');
+        }
+      });
+
+      applyDirectUrlBtn.addEventListener('click', () => {
+        document.getElementById('apkUrl').value = generatedDirectUrlEl.textContent;
+        updateStandaloneHtml();
+        showToast('Direct APK URL पब्लिश फ़ॉर्म में लगा दिया गया।', 'info');
+      });
+
+      copyReleasePageUrlBtn.addEventListener('click', () => {
+        if (copyToClipboard(generatedReleasePageUrlEl.textContent)) {
+          showToast('GitHub Release Page URL कॉपी हो गया।', 'success');
+        }
+      });
+
+      // Local .apk File / Blob Helper
+      localApkFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        if (currentLocalBlobUrl) {
+          try {
+            URL.revokeObjectURL(currentLocalBlobUrl);
+          } catch (err) {
+            // Ignore revoke error
+          }
+        }
+
+        currentLocalBlobUrl = URL.createObjectURL(file);
+        currentLocalFileName = file.name;
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+
+        ghApkFilenameInput.value = file.name;
+        document.getElementById('appSize').value = `${sizeMb} MB`;
+        updateGeneratedUrls();
+
+        localApkStatus.textContent = `चुनी गई फ़ाइल: ${file.name} (${sizeMb} MB) — लोकल Blob लिंक तैयार है।`;
+        useBlobLinkBtn.disabled = false;
+        showToast(`${file.name} के लिए लोकल Blob लिंक तैयार है।`, 'success');
+      });
+
+      useBlobLinkBtn.addEventListener('click', () => {
+        if (!currentLocalBlobUrl) return;
+        document.getElementById('apkUrl').value = currentLocalBlobUrl;
+        updateStandaloneHtml();
+        showToast('लोकल Blob लिंक फ़ॉर्म में लगाया गया (केवल इस ब्राउज़र सेशन में काम करेगा)।', 'info');
+      });
+
+      // Standalone HTML Generator ("App ka HTML")
+      function buildStandaloneHtmlCode() {
+        const name = document.getElementById('appName').value.trim() || 'PPlanner (BoardTarget2027)';
+        const version = document.getElementById('appVersion').value.trim() || 'v1.0.0';
+        const size = document.getElementById('appSize').value.trim() || '9.2 MB';
+        const badge = (document.getElementById('appBadge').value.trim() || 'PP').toUpperCase();
+        const apkUrl = document.getElementById('apkUrl').value.trim() || generatedDirectUrlEl.textContent;
+        const storeUrl = document.getElementById('storeUrl').value.trim() || 'https://www.pw.live';
+        const description =
+          document.getElementById('appDescription').value.trim() ||
+          'Bihar Board Class 10 स्टडी प्लानर और डाउनलोड पेज।';
+        const notes =
+          document.getElementById('updateNotes').value.trim() ||
+          'नया वर्ज़न उपलब्ध।';
+
+        return `<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(name)} (${escapeHtml(version)}) — studysystem</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+  <div class="max-w-xl w-full rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 shadow-2xl">
+    <div class="flex items-center gap-4">
+      <div class="w-14 h-14 rounded-2xl bg-indigo-600 flex items-center justify-center font-extrabold text-xl text-white shrink-0">
+        ${escapeHtml(badge)}
+      </div>
+      <div>
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800">
+          studysystem • ${escapeHtml(version)}
+        </span>
+        <h1 class="text-2xl font-extrabold text-white mt-1">${escapeHtml(name)}</h1>
+        <p class="text-xs text-slate-400">Size: ${escapeHtml(size)}</p>
+      </div>
+    </div>
+
+    <p class="mt-5 text-sm text-slate-300 leading-relaxed">${escapeHtml(description)}</p>
+
+    <div class="mt-4 p-4 rounded-2xl bg-slate-950 border border-slate-800">
+      <div class="text-xs font-bold text-emerald-400">अपडेट नोट्स</div>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1">${escapeHtml(notes)}</p>
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href="${escapeHtml(apkUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition"
+      >
+        Download APK (${escapeHtml(version)})
+      </a>
+      <a
+        href="${escapeHtml(storeUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-semibold transition"
+      >
+        Study Resource / Store
+      </a>
+    </div>
+  </div>
+</body>
+</html>`;
+      }
+
+      function updateStandaloneHtml() {
+        standaloneHtmlOutput.value = buildStandaloneHtmlCode();
+      }
+
+      [
+        'appName',
+        'appVersion',
+        'appSize',
+        'appBadge',
+        'apkUrl',
+        'storeUrl',
+        'appDescription',
+        'updateNotes'
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', updateStandaloneHtml);
+        }
+      });
+
+      regenerateHtmlBtn.addEventListener('click', () => {
+        updateStandaloneHtml();
+        showToast('App ka HTML अपडेट हो गया।', 'info');
+      });
+
+      copyStandaloneHtmlBtn.addEventListener('click', () => {
+        updateStandaloneHtml();
+        if (copyToClipboard(standaloneHtmlOutput.value)) {
+          showToast('Standalone HTML कोड कॉपी हो गया।', 'success');
+        }
+      });
+
+      downloadStandaloneHtmlBtn.addEventListener('click', () => {
+        updateStandaloneHtml();
+        const appTitleSlug =
+          (document.getElementById('appName').value.trim() || 'studysystem-app')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '') || 'studysystem-app';
+
+        try {
+          const blob = new Blob([standaloneHtmlOutput.value], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${appTitleSlug}.html`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`${appTitleSlug}.html डाउनलोड हो गया।`, 'success');
+        } catch (err) {
+          showToast('.html फ़ाइल डाउनलोड करने में समस्या आई।', 'error');
+        }
+      });
+
+      previewStandaloneHtmlBtn.addEventListener('click', () => {
+        updateStandaloneHtml();
+        try {
+          const blob = new Blob([standaloneHtmlOutput.value], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          window.open(url, '_blank', 'noopener,noreferrer');
+          showToast('नए टैब में HTML प्रीव्यू खोला गया।', 'info');
+        } catch (err) {
+          showToast('प्रीव्यू टैब खोलने में समस्या आई।', 'error');
+        }
+      });
+
+      // Render Catalog Cards
+      function renderApps() {
+        totalAppsCount.textContent = String(apps.length);
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = apps.filter((app) => {
+          const matchesCat = activeCategory === 'All Apps' || app.category === activeCategory;
+          const haystack = [
+            app.name,
+            app.category,
+            app.version,
+            app.description,
+            app.updateNotes,
+            ...(app.highlights || [])
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return matchesCat && (!q || haystack.includes(q));
+        });
+
+        appsGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        filtered.forEach((app) => {
+          const card = document.createElement('article');
+          card.className =
+            'rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between';
+
+          const badgeText = escapeHtml((app.badge || app.name.slice(0, 2) || 'AP').toUpperCase());
+          const accent = app.accentClass || 'from-indigo-600 to-blue-600';
+          const tagsHtml = (app.highlights || [])
+            .map(
+              (t) =>
+                `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${escapeHtml(t)}</span>`
+            )
+            .join('');
+
+          const storeBtnHtml = app.storeUrl
+            ? `<a href="${escapeHtml(app.storeUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Study Store</a>`
+            : '';
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${escapeHtml(accent)} text-white font-extrabold text-base flex items-center justify-center shadow-sm shrink-0">
+                  ${badgeText}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white truncate">
+                    ${escapeHtml(app.name)}
+                  </h3>
+                  <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <span class="px-2 py-0.5 rounded-md font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                      ${escapeHtml(app.category)}
+                    </span>
+                    <span>•</span>
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(app.version)}</span>
+                    <span>•</span>
+                    <span>${escapeHtml(app.size)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${escapeHtml(app.description)}
+              </p>
+
+              <div class="mt-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800">
+                <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                  अपडेट नोट्स (${escapeHtml(app.updatedAt || 'Recent')})
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-1">
+                  ${escapeHtml(app.updateNotes)}
+                </p>
+              </div>
+
+              ${tagsHtml ? `<div class="mt-4 flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  data-download-id="${escapeHtml(app.id)}"
+                  class="download-apk-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+                >
+                  <span>Download APK</span>
+                </button>
+                ${storeBtnHtml}
+              </div>
+
+              ${
+                isOwnerUnlocked
+                  ? `<div class="flex items-center gap-2">
+                      <button
+                        type="button"
+                        data-edit-id="${escapeHtml(app.id)}"
+                        class="edit-app-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+                      >
+                        अपडेट / एडिट
+                      </button>
+                      <button
+                        type="button"
+                        data-delete-id="${escapeHtml(app.id)}"
+                        class="delete-app-btn px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition"
+                      >
+                        हटाएँ
+                      </button>
+                    </div>`
+                  : `<span class="text-xs text-slate-400 dark:text-slate-500">Direct APK</span>`
+              }
+            </div>
+          `;
+
+          appsGrid.appendChild(card);
+        });
+      }
+
+      // Install Modal
+      function openInstallModal(appObj = null) {
+        if (appObj) {
+          selectedAppBox.classList.remove('hidden');
+          modalAppName.textContent = appObj.name;
+          modalAppMeta.textContent = `${appObj.version} • ${appObj.size} • ${appObj.category}`;
+
+          const hasUrl = Boolean(appObj.apkUrl && appObj.apkUrl.trim());
+          if (hasUrl) {
+            modalDirectDownloadLink.href = appObj.apkUrl.trim();
+            modalDirectDownloadLink.classList.remove('hidden');
+            modalNoLinkNotice.classList.add('hidden');
+            modalAppUrlHint.textContent = `Link: ${appObj.apkUrl.trim()}`;
+          } else {
+            modalDirectDownloadLink.classList.add('hidden');
+            modalNoLinkNotice.classList.remove('hidden');
+            modalAppUrlHint.textContent = 'Link अभी सेट नहीं है।';
+          }
+        } else {
+          selectedAppBox.classList.add('hidden');
+        }
+        installModal.classList.remove('hidden');
+        installModal.classList.add('flex');
+      }
+
+      function closeInstallModal() {
+        installModal.classList.add('hidden');
+        installModal.classList.remove('flex');
+      }
+
+      openGuideBtn.addEventListener('click', () => openInstallModal(null));
+      closeModalBtn.addEventListener('click', closeInstallModal);
+      doneModalBtn.addEventListener('click', closeInstallModal);
+      installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) closeInstallModal();
+      });
+
+      // Owner PIN Unlock
+      function syncOwnerUI(shouldScroll = false) {
+        if (isOwnerUnlocked) {
+          publishStudioSection.classList.remove('hidden');
+          loadSampleBtn.classList.remove('hidden');
+          resetDefaultAppsBtn.classList.remove('hidden');
+          ownerLockIcon.classList.add('hidden');
+          ownerUnlockIcon.classList.remove('hidden');
+          ownerHeaderBtnText.textContent = 'Owner Studio (Unlocked)';
+          updateGeneratedUrls();
+          updateStandaloneHtml();
+          if (shouldScroll) {
+            publishStudioSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        } else {
+          publishStudioSection.classList.add('hidden');
+          loadSampleBtn.classList.add('hidden');
+          resetDefaultAppsBtn.classList.add('hidden');
+          ownerLockIcon.classList.remove('hidden');
+          ownerUnlockIcon.classList.add('hidden');
+          ownerHeaderBtnText.textContent = 'Admin / Owner Unlock';
+          resetFormMode();
+        }
+        renderApps();
+      }
+
+      function initOwnerState() {
+        try {
+          isOwnerUnlocked = sessionStorage.getItem(OWNER_UNLOCK_KEY) === 'true';
+        } catch (err) {
+          isOwnerUnlocked = false;
+        }
+        syncOwnerUI(false);
+      }
+
+      function openOwnerModal() {
+        ownerPinError.classList.add('hidden');
+        ownerPinForm.reset();
+        ownerUnlockModal.classList.remove('hidden');
+        ownerUnlockModal.classList.add('flex');
+        setTimeout(() => ownerPinInput.focus(), 50);
+      }
+
+      function closeOwnerModal() {
+        ownerUnlockModal.classList.add('hidden');
+        ownerUnlockModal.classList.remove('flex');
+        ownerPinError.classList.add('hidden');
+      }
+
+      ownerUnlockHeaderBtn.addEventListener('click', () => {
+        if (isOwnerUnlocked) {
+          publishStudioSection.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          openOwnerModal();
+        }
+      });
+
+      footerOwnerUnlockBtn.addEventListener('click', () => {
+        if (isOwnerUnlocked) {
+          publishStudioSection.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          openOwnerModal();
+        }
+      });
+
+      lockStudioBtn.addEventListener('click', () => {
+        isOwnerUnlocked = false;
+        try {
+          sessionStorage.removeItem(OWNER_UNLOCK_KEY);
+        } catch (err) {
+          // Ignore error
+        }
+        syncOwnerUI(false);
+        showToast('Owner Studio लॉक कर दिया गया।', 'info');
+      });
+
+      closeOwnerModalBtn.addEventListener('click', closeOwnerModal);
+      cancelOwnerModalBtn.addEventListener('click', closeOwnerModal);
+      ownerUnlockModal.addEventListener('click', (e) => {
+        if (e.target === ownerUnlockModal) closeOwnerModal();
+      });
+
+      ownerPinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (ownerPinInput.value.trim() === OWNER_PIN) {
+          isOwnerUnlocked = true;
+          try {
+            sessionStorage.setItem(OWNER_UNLOCK_KEY, 'true');
+          } catch (err) {
+            // Ignore error
+          }
+          closeOwnerModal();
+          syncOwnerUI(true);
+          showToast('Owner Studio अनलॉक हो गया!', 'success');
+        } else {
+          ownerPinError.classList.remove('hidden');
+          ownerPinInput.focus();
+        }
+      });
+
+      // Filters & Search
+      categoryFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        activeCategory = btn.getAttribute('data-category') || 'All Apps';
+        document.querySelectorAll('.filter-btn').forEach((el) => {
+          const active = el === btn;
+          el.className = active
+            ? 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition'
+            : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition';
+        });
+        renderApps();
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery.trim());
+        renderApps();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        renderApps();
+      });
+
+      // Card Actions
+      appsGrid.addEventListener('click', (e) => {
+        const dlBtn = e.target.closest('.download-apk-btn');
+        if (dlBtn) {
+          const found = apps.find((a) => a.id === dlBtn.getAttribute('data-download-id'));
+          if (found) openInstallModal(found);
+          return;
+        }
+
+        if (!isOwnerUnlocked) return;
+
+        const editBtn = e.target.closest('.edit-app-btn');
+        if (editBtn) {
+          const found = apps.find((a) => a.id === editBtn.getAttribute('data-edit-id'));
+          if (found) {
+            editingAppIdInput.value = found.id;
+            document.getElementById('appName').value = found.name;
+            document.getElementById('appCategory').value = found.category;
+            document.getElementById('appVersion').value = found.version;
+            document.getElementById('appSize').value = found.size;
+            document.getElementById('appBadge').value = found.badge || '';
+            document.getElementById('apkUrl').value = found.apkUrl || '';
+            document.getElementById('storeUrl').value = found.storeUrl || '';
+            document.getElementById('appDescription').value = found.description;
+            document.getElementById('updateNotes').value = found.updateNotes;
+
+            formHeading.textContent = `ऐप अपडेट करें: ${found.name}`;
+            submitAppBtn.querySelector('span').textContent = 'अपडेट सेव करें';
+            cancelEditBtn.classList.remove('hidden');
+            updateStandaloneHtml();
+            publishStudioSection.scrollIntoView({ behavior: 'smooth' });
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('.delete-app-btn');
+        if (delBtn) {
+          apps = apps.filter((a) => a.id !== delBtn.getAttribute('data-delete-id'));
+          saveApps();
+          renderApps();
+          showToast('ऐप हटा दिया गया।', 'info');
+        }
+      });
+
+      function resetFormMode() {
+        editingAppIdInput.value = '';
+        formHeading.textContent = 'नया ऐप / अपडेट जोड़ें';
+        submitAppBtn.querySelector('span').textContent = 'पोर्टल पर पब्लिश करें';
+        cancelEditBtn.classList.add('hidden');
+      }
+
+      cancelEditBtn.addEventListener('click', resetFormMode);
+
+      publishAppForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('appName').value.trim();
+        const category = document.getElementById('appCategory').value;
+        const version = document.getElementById('appVersion').value.trim();
+        const size = document.getElementById('appSize').value.trim();
+        const badge =
+          document.getElementById('appBadge').value.trim().toUpperCase() ||
+          name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() ||
+          'AP';
+        const apkUrl = document.getElementById('apkUrl').value.trim();
+        const storeUrl = document.getElementById('storeUrl').value.trim();
+        const description = document.getElementById('appDescription').value.trim();
+        const updateNotes = document.getElementById('updateNotes').value.trim();
+        const editId = editingAppIdInput.value;
+
+        const dateStr = new Date().toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+
+        if (editId) {
+          apps = apps.map((item) =>
+            item.id === editId
+              ? {
+                  ...item,
+                  name,
+                  category: category === 'PPlanner & Study Tools' ? 'Updates' : category,
+                  version,
+                  size,
+                  badge,
+                  apkUrl,
+                  storeUrl,
+                  description,
+                  updateNotes,
+                  updatedAt: dateStr,
+                  highlights: Array.from(new Set(['Updated', version, ...(item.highlights || []).slice(0, 1)]))
+                }
+              : item
+          );
+          showToast(`${name} (${version}) अपडेट हो गया!`, 'success');
+        } else {
+          apps.unshift({
+            id: `app-${Date.now()}`,
+            name,
+            badge,
+            accentClass: 'from-indigo-600 via-blue-600 to-cyan-600',
+            category,
+            version,
+            size,
+            updatedAt: dateStr,
+            description,
+            updateNotes,
+            apkUrl,
+            storeUrl,
+            highlights: [version, category]
+          });
+          showToast(`${name} (${version}) पब्लिश हो गया!`, 'success');
+        }
+
+        saveApps();
+        renderApps();
+        updateStandaloneHtml();
+        resetFormMode();
+      });
+
+      loadSampleBtn.addEventListener('click', () => {
+        const existingIds = new Set(apps.map((a) => a.id));
+        const toAdd = SAMPLE_EXTRA_APPS.filter((s) => !existingIds.has(s.id));
+        if (toAdd.length === 0) {
+          showToast('सैंपल ऐप्स पहले से मौजूद हैं।', 'info');
+          return;
+        }
+        apps = [...apps, ...toAdd];
+        saveApps();
+        renderApps();
+        showToast('सैंपल ऐप्स लोड कर दिए गए।', 'success');
+      });
+
+      resetDefaultAppsBtn.addEventListener('click', () => {
+        apps = DEFAULT_APPS.map((item) => ({ ...item }));
+        saveApps();
+        resetFormMode();
+        renderApps();
+        showToast('कैटलॉग डिफ़ॉल्ट पर रीसेट हो गया।', 'info');
+      });
+
+      // JSON Export & Import
+      exportJsonBtn.addEventListener('click', () => {
+        if (copyToClipboard(JSON.stringify(apps, null, 2))) {
+          showToast('Catalog JSON कॉपी हो गया।', 'success');
+        }
+      });
+
+      downloadJsonBtn.addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(apps, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'studysystem-catalog.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('studysystem-catalog.json डाउनलोड हो गया।', 'success');
+        } catch (err) {
+          showToast('JSON डाउनलोड में त्रुटि आई।', 'error');
+        }
+      });
+
+      importJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || ''));
+            if (!Array.isArray(parsed) || parsed.length === 0) {
+              showToast('अमान्य JSON कैटलॉग फ़ाइल।', 'error');
+              return;
+            }
+            apps = parsed;
+            saveApps();
+            renderApps();
+            showToast(`${parsed.length} ऐप्स JSON से इम्पोर्ट हुए!`, 'success');
+          } catch (err) {
+            showToast('JSON पढ़ने में त्रुटि आई।', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      copyPortalShareBtn.addEventListener('click', () => {
+        const msg =
+          'studysystem (StudySystem APK Hub) से PPlanner और स्टडी ऐप्स का APK डाउनलोड करें: पोर्टल खोलें, अपना ऐप खोजें और Download APK पर टैप करें।';
+        if (copyToClipboard(msg)) {
+          showToast('शेयर मैसेज कॉपी हो गया।', 'success');
+        }
+      });
+
+      // Boot
+      initTheme();
+      loadApps();
+      initOwnerState();
+      updateGeneratedUrls();
+      updateStandaloneHtml();
+    })();
+  </script>
+</body>
+</html>
